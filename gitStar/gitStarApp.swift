@@ -11,6 +11,18 @@ struct gitStarApp: App {
     @State private var startFresh = false   // true = ニューゲーム
     @State private var showPrototype = false  // Arc4 reflog プロトタイプ
 
+    private var prototypeAction: (() -> Void)? {
+        #if DEBUG
+        return {
+            withAnimation(.easeInOut(duration: 0.5)) {
+                showPrototype = true
+            }
+        }
+        #else
+        return nil
+        #endif
+    }
+
     var body: some Scene {
         WindowGroup {
             ZStack {
@@ -31,11 +43,8 @@ struct gitStarApp: App {
                             startFresh = true
                             withAnimation(.easeInOut(duration: 0.6)) { isLaunching = false }
                         },
-                        onPrototype: {
-                            withAnimation(.easeInOut(duration: 0.5)) {
-                                showPrototype = true
-                            }
-                        }
+                        // 開発用プロトタイプの入口はデバッグビルドだけに出す
+                        onPrototype: prototypeAction
                     )
                     .transition(.opacity)
                 } else {
