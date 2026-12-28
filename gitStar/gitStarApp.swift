@@ -48,8 +48,15 @@ struct gitStarApp: App {
                     )
                     .transition(.opacity)
                 } else {
-                    ContentView(startFresh: startFresh)
-                        .transition(.opacity)
+                    ContentView(
+                        startFresh: startFresh,
+                        onReturnToTitle: {
+                            withAnimation(.easeInOut(duration: 0.6)) {
+                                isLaunching = true
+                            }
+                        }
+                    )
+                    .transition(.opacity)
                 }
             }
             .animation(.easeInOut(duration: 0.6), value: isLaunching)

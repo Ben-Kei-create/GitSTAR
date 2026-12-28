@@ -8,6 +8,7 @@ import SwiftUI
 // MARK: - メイン（レビュー → COMPLETE の 2 フェーズ）
 struct ArcCompleteView: View {
     let arc: Arc
+    var isFinalArc: Bool = false
     let onNext: () -> Void
 
     @State private var phase: Phase = .review    // 最初はコマンドレビュー
@@ -37,7 +38,7 @@ struct ArcCompleteView: View {
                         removal: .move(edge: .leading).combined(with: .opacity)
                     ))
             } else {
-                completeView
+                CompleteScreenView(arc: arc, isFinalArc: isFinalArc, onNext: onNext)
                     .transition(.asymmetric(
                         insertion: .move(edge: .trailing).combined(with: .opacity),
                         removal: .opacity
@@ -126,11 +127,6 @@ struct ArcCompleteView: View {
         }
     }
 
-    // MARK: - COMPLETE フェーズ（既存のアニメーション付き）
-    @ViewBuilder
-    private var completeView: some View {
-        CompleteScreenView(arc: arc, onNext: onNext)
-    }
 }
 
 // MARK: - コマンドカード
@@ -223,6 +219,7 @@ struct CommandCardView: View {
 // MARK: - COMPLETE スクリーン（既存のアニメーション）
 private struct CompleteScreenView: View {
     let arc:    Arc
+    var isFinalArc: Bool = false
     let onNext: () -> Void
 
     @State private var appeared        = false
@@ -326,7 +323,7 @@ private struct CompleteScreenView: View {
                     HStack(spacing: 12) {
                         Image(systemName: "star.fill")
                             .font(.system(size: 11))
-                        Text("次のArcへ")
+                        Text(isFinalArc ? "タイトルへ" : "次のArcへ")
                             .font(.system(size: 15, weight: .medium, design: .monospaced))
                             .tracking(3)
                         Image(systemName: "chevron.right")

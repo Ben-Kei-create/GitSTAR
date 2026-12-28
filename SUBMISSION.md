@@ -1,27 +1,52 @@
 # GitSTAR — 申請前チェック
 
-状態: 申請直前の準備まで（2026-12-24, Claude）。**このブランチはまだXcodeでビルドしていません。**
+状態: App Store 申請用の準備ブランチ。**この Linux 環境では Xcode ビルドをしていません。** Mac でビルド・Archive してください。
 
 ## このブランチで直したこと
-- タイトル画面に出ていた開発用の「Arc 4 reflog プロトタイプ」ボタンを、リリース（Archive）では出ないように変更（デバッグ実行では今まで通り出ます）
-- 仮アプリアイコン（1024px）と PrivacyInfo.xcprivacy（UserDefaults 利用の申告つき）を追加
-- 表示名 GitSTAR・カテゴリ（ロールプレイング）・暗号化申告 NO を追加
 
-## Xcodeでのビルド手順
-1. `git clone https://github.com/Ben-Kei-create/GitSTAR.git && cd GitSTAR && git checkout claude/submission-prep`（既にあるなら `git fetch && git checkout claude/submission-prep`）
-2. Xcodeで直接開けます（XcodeGen不要）
-3. `open gitStar.xcodeproj` → 実機かシミュレータで起動確認
-4. 確認点：
-- ニューゲーム→Arc 1 から会話とコマンド入力が進むか
-- つづきから（セーブの復帰）
-- Arc 3〜6 まで最後まで遊べるか（途中で止まる章がないか）
-- Archive したビルドでタイトルにプロトタイプボタンが出ないこと
-- iPadでの表示（iPad対応ONのため、iPadのスクリーンショットも必要）
-5. Product > Archive → Distribute（バージョン 1.0 / ビルド 1、Bundle ID `com.fumiakiMogi777.gitStar`）
+- 本番アプリアイコン（1024×1024、不透明 RGB）を `AppIcon.appiconset` に入れた
+- デプロイターゲットを `26.4` から `17.0` に下げた（`@Observable` など iOS 17 API に合わせた）
+- タイトル画面にサポート / プライバシーポリシーへのリンクと、Git / GitHub の非提携表記を追加した
+- 最終章クリア後の「次のArcへ」が反応しない状態を直し、「タイトルへ」で戻れるようにした
+- `git switch` のおさらいカードを追加した
+- 開発言語を日本語にした
+- `AppStore_Metadata.md` に申請文案をまとめた
 
-## 本人の作業として残っているもの
-- App Store Connect でアプリ登録（Bundle ID 上記）
-- サポートURL・プライバシーポリシーURL（GiveTeX に /apps/gitstar/ のページ案を別ブランチで用意、公開は確認後）
-- iPhone 6.9インチと iPad 13インチのスクリーンショット
-- アイコンは仮（絵文字ベース）
-- Appのプライバシー：データ収集なし
+既存のまま維持しているもの:
+
+- リリース（Archive）では「Arc 4 reflog プロトタイプ」ボタンを出さない
+- `PrivacyInfo.xcprivacy`（UserDefaults / `CA92.1`）
+- 表示名 GitSTAR、暗号化申告 `ITSAppUsesNonExemptEncryption = NO`
+- 広告・ATT・SKAdNetwork・アプリ内課金は未使用（差し替えるテスト広告 ID はない）
+
+## 公開 URL（確認済み）
+
+- サポート: https://www.givetex.org/apps/gitstar/support/
+- プライバシーポリシー: https://www.givetex.org/apps/gitstar/privacy/
+- 紹介ページ: https://www.givetex.org/apps/gitstar/
+
+## Mac / Xcode での手順
+
+1. この PR のブランチを取得する  
+   `git fetch origin && git checkout cursor/app-store-release-prep-236f`
+2. XcodeGen は不要。`open gitStar.xcodeproj`
+3. Signing & Capabilities で Team `7R927F3U4V` と Bundle ID `com.fumiakiMogi777.gitStar` を確認する
+4. 実機またはシミュレータで起動確認する
+   - タイトルにサポート / プライバシーポリシーが出て、リンクが開くこと
+   - ニューゲーム → Arc 1 から会話とコマンド入力が進むこと
+   - つづきから（セーブの復帰）
+   - Arc 3〜6 まで進めること
+   - Arc 6 クリア後、「タイトルへ」でタイトルに戻ること
+   - Archive したビルドでタイトルにプロトタイプボタンが出ないこと
+   - iPad でもレイアウトが崩れないこと
+5. Product > Archive → Distribute App
+   - バージョン 1.0 / ビルド 1
+   - Bundle ID `com.fumiakiMogi777.gitStar`
+
+## App Store Connect で残っている作業
+
+- アプリ登録（Bundle ID 上記）
+- `AppStore_Metadata.md` の文案を転記する
+- App のプライバシー: データ収集なし
+- iPhone 6.9 インチと iPad 13 インチのスクリーンショット
+- 審査メモに `AppStore_Metadata.md` の App Review メモを貼る
