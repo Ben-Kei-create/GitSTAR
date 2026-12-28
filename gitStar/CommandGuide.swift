@@ -110,6 +110,13 @@ enum CommandGuide {
             tip: "-b で作成と移動を同時に。\ngit switch でも同じことができる。",
             color: Color(red: 0.52, green: 0.92, blue: 0.65)
         ),
+        "git switch": .init(
+            icon: "arrow.left.arrow.right",
+            what: "ブランチを切り替える",
+            example: "git switch main\ngit switch -c 新ブランチ",
+            tip: "checkout より新しい切り替え専用コマンド。\n迷ったら switch で十分！",
+            color: Color(red: 0.52, green: 0.92, blue: 0.65)
+        ),
         "git merge": .init(
             icon: "arrow.triangle.merge",
             what: "ブランチの変更を統合する",

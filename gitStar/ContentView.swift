@@ -7,6 +7,7 @@ import SwiftUI
 
 struct ContentView: View {
     var startFresh: Bool = false
+    var onReturnToTitle: () -> Void = {}
     @State private var vm = GameViewModel()
 
     var body: some View {
@@ -16,8 +17,12 @@ struct ContentView: View {
 
                 if vm.mode == .arcComplete {
                     if let arc = vm.completedArc {
-                        ArcCompleteView(arc: arc) {
-                            vm.startNextArc()
+                        ArcCompleteView(arc: arc, isFinalArc: vm.isFinalArc) {
+                            if vm.isFinalArc {
+                                onReturnToTitle()
+                            } else {
+                                vm.startNextArc()
+                            }
                         }
                         .transition(.opacity)
                     }
@@ -83,6 +88,7 @@ class GameViewModel {
     private var episodeIndex: Int = 0
 
     var currentArcNumber: Int { allArcs[safe: arcIndex]?.number ?? 1 }
+    var isFinalArc: Bool { arcIndex >= allArcs.count - 1 }
 
     private var currentEpisodes: [Episode] {
         allArcs[safe: arcIndex]?.episodes ?? []

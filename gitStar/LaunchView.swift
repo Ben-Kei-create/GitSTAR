@@ -160,13 +160,27 @@ struct LaunchView: View {
                     .opacity(buttonOpacity)
                     .scaleEffect(buttonScale)
 
-                    Text("© GitSTAR — 記録者の村")
-                        .font(.system(size: 10, weight: .ultraLight))
-                        .foregroundStyle(.white.opacity(0.2))
-                        .tracking(3)
-                        .padding(.top, 28)
-                        .padding(.bottom, 48)
-                        .opacity(buttonOpacity)
+                    VStack(spacing: 10) {
+                        HStack(spacing: 18) {
+                            Link("サポート", destination: AppLegal.supportURL)
+                            Link("プライバシーポリシー", destination: AppLegal.privacyURL)
+                        }
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(Color.gitStarAccent.opacity(0.75))
+
+                        Text(AppLegal.trademarkNotice)
+                            .font(.system(size: 9, weight: .light))
+                            .foregroundStyle(.white.opacity(0.32))
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal, 28)
+
+                        Text("© GitSTAR — 記録者の村")
+                            .font(.system(size: 10, weight: .ultraLight))
+                            .foregroundStyle(.white.opacity(0.2))
+                            .tracking(3)
+                    }
+                    .padding(.top, 22)
+                    .padding(.bottom, 36)
                 }
             }
         }
